@@ -1,0 +1,2 @@
+<div class="wrap page-head"><h1><?= e($h1) ?></h1><p><?= e($description) ?></p><nav class="chips" aria-label="Topics"><a href="/guides"<?= $topic ? '' : ' aria-current="page"' ?>>All topics</a><?php foreach (GUIDE_TOPICS as $t): ?><a href="/guides/topic/<?= slugify($t) ?>"<?= $t === $topic ? ' aria-current="page"' : '' ?>><?= e($t) ?></a><?php endforeach ?></nav></div>
+<div class="wrap"><ul class="cards three"><?php foreach ($list as $g) partial('guide_item', ['g' => $g]) ?></ul></div>

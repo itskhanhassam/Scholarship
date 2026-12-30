@@ -1,0 +1,1 @@
+<ul class="winners"><?php foreach ($list as $w): ?><li><?php if ($w['photo_url']): ?><img src="<?= e($w['photo_url']) ?>" alt="" loading="lazy" width="72" height="72"><?php endif ?><blockquote><?= nl2br(e($w['quote'])) ?></blockquote><strong><?= e($w['name']) ?></strong><p><?= e($w['scholarship']) ?><?= $w['cycle'] ? ', ' . e($w['cycle']) : '' ?></p></li><?php endforeach ?></ul>

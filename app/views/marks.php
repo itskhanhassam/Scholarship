@@ -1,0 +1,1 @@
+<?php if ($s['verified']): ?><span class="mark ok">Verified</span><?php endif ?><?php if ($s['exclusive']): ?><span class="mark">Exclusive</span><?php endif ?><?php if ($s['sponsored']): ?><span class="mark">Sponsored</span><?php endif ?><?php if ($s['is_sample']): ?><span class="mark sample">Sample</span><?php endif ?>

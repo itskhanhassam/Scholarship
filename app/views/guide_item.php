@@ -1,0 +1,2 @@
+<li data-topic="<?= e($g['topic']) ?>" class="card"><a class="card-img" href="/guides/<?= e($g['slug']) ?>" tabindex="-1" aria-hidden="true"><img src="<?= e(photo($g)) ?>" alt="" width="420" height="236" loading="lazy"></a>
+<div class="card-in"><h3><a href="/guides/<?= e($g['slug']) ?>"><?= e($g['title']) ?></a></h3><p><?= e($g['summary']) ?></p><p class="topic"><?= e($g['topic']) ?></p></div></li>

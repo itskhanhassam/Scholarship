@@ -1,0 +1,23 @@
+<?php
+// Free calculators. The maths runs in public/assets/app.js; the text here is what search engines read.
+const TOOLS = [
+    'gpa-calculator' => ['GPA calculator', 'Work out your weighted and unweighted GPA from letter grades and credits.', "## How the calculation works\n\nEach letter grade has a point value: A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0. A plus adds 0.3 and a minus removes 0.3, except A+, which stays at 4.0 on most scales. Multiply each value by the credits for that class, add the results and divide by your total credits.\n\n## Weighted and unweighted\n\nAn unweighted GPA treats every class the same. A weighted GPA adds 0.5 for honors classes and 1.0 for AP or IB classes. Schools use different scales, so check your transcript before you put a number on an application.", [
+        ['Which GPA do scholarships ask for?', 'Most ask for the cumulative GPA on your transcript. If the form does not say weighted or unweighted, use the unweighted number and say so.'],
+        ['Can I win a scholarship with a low GPA?', 'Yes. Many awards look at essays, service, field of study or financial need and set no minimum GPA.']]],
+    'student-loan-calculator' => ['Student loan calculator', 'See the monthly payment and total interest before you borrow.', "## What the numbers mean\n\nThe calculator uses the standard formula for a fixed-rate loan with equal monthly payments. It assumes you start with the balance you enter, so add any interest that builds up while you are in school.\n\n## Use it before you sign\n\nTry the same loan with \$1,000 less. The difference in total interest shows what a single small scholarship is worth to you.", [
+        ['Does a longer term cost more?', 'Yes. A longer term lowers the monthly payment but you pay interest for more months, so the total is higher.'],
+        ['Are income-driven plans included?', 'No. This shows a standard fixed payment. Income-driven federal plans set the payment from your earnings instead.']]],
+    'college-cost-calculator' => ['College cost calculator', 'Subtract grants and scholarships to find what a year will really cost you.', "## Compare the net price, not the sticker price\n\nThe sticker price is what a college publishes. The net price is what is left after money you never repay: grants and scholarships. Loans and work-study do not lower the price, so leave them out.\n\n## Do it for every college on your list\n\nRun each offer through with the same costs included. A college with a higher sticker price can still be the cheaper one.", [
+        ['Should I count loans as aid?', 'No. A loan helps you pay later, but you still pay all of it, plus interest.'],
+        ['What if costs go up each year?', 'They usually do. Add a few percent a year and check whether your scholarship is renewable before you count it for all four years.']]],
+    'essay-word-counter' => ['Scholarship essay word counter', 'Count words, characters and speaking time while you write. Your text never leaves your browser.', "## Staying inside the limit\n\nSome application forms cut your text at the limit without a warning. Aim for five to ten words under it.\n\n## Where to cut first\n\n- Opening lines that repeat the question\n- Phrases such as \"I believe that\" and \"in order to\"\n- A closing paragraph that says the same thing again", [
+        ['Do titles and headings count?', 'Usually yes if they are in the same box. Leave the title out unless the provider asks for one.'],
+        ['How long is a 500-word essay?', 'About one page single-spaced or two pages double-spaced in a 12-point font.']]],
+];
+route('GET', '/tools', fn() => render('tools', ['h1' => 'Free tools for students', 'title' => 'Free Student Tools: GPA, Loan and College Cost Calculators', 'description' => 'Free GPA, student loan and college cost calculators, plus an essay word counter. No account needed.', 'crumbs' => [['Tools', '/tools']]]));
+route('GET', '/tools/{slug}', function ($slug) {
+    if (!isset(TOOLS[$slug])) not_found();
+    [$name, $sum, $body, $faqs] = TOOLS[$slug];
+    render('tool', ['slug' => $slug, 'h1' => $name, 'title' => "$name (free, no sign-up)", 'description' => $sum, 'body' => $body, 'faqs' => $faqs, 'crumbs' => [['Tools', '/tools'], [$name, "/tools/$slug"]],
+        'schema' => [['@type' => 'WebApplication', 'name' => $name, 'url' => url("/tools/$slug"), 'description' => $sum, 'applicationCategory' => 'EducationalApplication', 'operatingSystem' => 'Any', 'offers' => ['@type' => 'Offer', 'price' => 0, 'priceCurrency' => config('currency_code')]]]]);
+});

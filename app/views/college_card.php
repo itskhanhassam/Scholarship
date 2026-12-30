@@ -1,0 +1,3 @@
+<li class="card"><a class="card-img<?= $c['image'] ? '' : ' crest crest-' . ($c['id'] % 4) ?>" href="/colleges/<?= e($c['slug']) ?>" tabindex="-1" aria-hidden="true"><?php if ($c['image']): ?><img src="<?= e(photo($c)) ?>" alt="" width="420" height="236" loading="lazy"><?php else: ?><?= e(mb_substr($c['name'], 0, 1)) ?><?php endif ?></a>
+<div class="card-in"><h3><a href="/colleges/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a><?php if ($c['is_sample']): ?><span class="mark sample">Sample</span><?php endif ?></h3>
+<p><?= e($c['city'] . ', ' . $c['state']) ?></p><p><?= money(max(0, $c['tuition'] + $c['housing'] + $c['books'] - $c['average_aid'])) ?> a year after aid</p></div></li>

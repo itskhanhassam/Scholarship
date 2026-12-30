@@ -1,0 +1,1 @@
+<div class="wrap page-head"><h1>Scholarship winners</h1></div><div class="wrap"><?php if ($list) partial('winner_list', ['list' => $list]); else echo '<div class="empty"><h2>No winners announced yet</h2><p>We publish winners here after each award closes.</p><a class="btn" href="/scholarships">Find a scholarship</a></div>' ?></div>

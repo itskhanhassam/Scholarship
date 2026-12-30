@@ -1,0 +1,3 @@
+<div class="scroll"><table class="cost"><thead><tr><th>College</th><th>Sticker price</th><th>Average aid</th><th>Average you pay</th></tr></thead><tbody>
+<?php foreach ($list as $c): $price = $c['tuition'] + $c['housing'] + $c['books']; ?><tr><th scope="row"><a href="/colleges/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a><?php if ($c['is_sample']): ?><span class="mark sample">Sample</span><?php endif ?><small><?= e($c['city'] . ', ' . $c['state']) ?></small></th><td><?= money($price) ?></td><td><?= money($c['average_aid']) ?></td><td><strong><?= money(max(0, $price - $c['average_aid'])) ?></strong></td></tr><?php endforeach ?>
+</tbody></table></div>

@@ -1,0 +1,1 @@
+<?php if ($faqs): ?><section class="faq"><h2><?= e($heading ?? 'Common questions') ?></h2><?php foreach ($faqs as $i => [$q, $a]): ?><details<?= $i ? '' : ' open' ?>><summary><?= e($q) ?></summary><p><?= nl2br(rich_line($a)) ?></p></details><?php endforeach ?></section><?php endif ?>
