@@ -8,7 +8,7 @@ $checks = function (string $name, string $title, bool $open, bool $find = false)
 $radios = function (string $name, array $list) use ($f, $counts) { foreach ($list as $v => $l): ?><label class="check"><input type="radio" name="<?= $name ?>" value="<?= $v ?>"<?= $f[$name] === (string) $v ? ' checked' : '' ?>><span><?= $l ?></span><em data-n="<?= "$name:$v" ?>"><?= $counts[$name][$v] ?></em></label><?php endforeach; }; ?>
 <div class="wrap page-head"><h1><?= e($h1) ?></h1><p><?= nl2br(e($intro)) ?></p></div>
 <div class="wrap results">
-  <details class="filters" open><summary><?= icon('search') ?>Filters</summary>
+  <details class="filters" open><summary><?= icon('search') ?>Filters<span class="n" data-active><?= !$landing && ($n = count(active_filters($f))) ? $n : '' ?></span></summary>
   <form action="/scholarships" method="get"<?= $landing ? '' : ' data-live' ?>>
     <label class="kw">Keyword<input type="search" name="q" value="<?= e($f['q']) ?>" placeholder="Nursing, robotics, essay" list="suggest" autocomplete="off" data-suggest></label><datalist id="suggest"></datalist>
     <?php $checks('level', 'Grade level', true); ?>
@@ -27,9 +27,10 @@ $radios = function (string $name, array $list) use ($f, $counts) { foreach ($lis
   </form></details>
   <div>
     <div data-results>
+    <div class="chips slide quick-row" role="group" aria-label="Quick filters"><?php foreach ([['No essay', 'essay', 'no'], ['Due in 30 days', 'due', '30'], ['$5,000+', 'min', '5000'], ['Open now', 'open', '1'], ['Due this week', 'due', '7'], ['$10,000+', 'min', '10000']] as [$l, $k, $v]): $is = (string) $f[$k] === $v; ?><a href="<?= e(search_url(array_merge($f, [$k => $is ? '' : $v], $k === 'due' ? ['month' => ''] : []))) ?>" rel="nofollow"<?= $is ? ' aria-current="true"' : '' ?>><?= e($l) ?></a><?php endforeach ?></div>
     <div class="bar"><p role="status"><strong><?= plural($total, 'scholarship') ?></strong> open or opening soon</p>
       <form method="get" data-autosubmit><?php if (!$landing) foreach ($f as $k => $v) if (is_string($v) && $v !== '' && $k !== 'sort'): ?><input type="hidden" name="<?= $k ?>" value="<?= e($v) ?>"><?php endif ?>
-      <label>Sort by <select name="sort"><?= options(SORTS, $f['sort']) ?></select></label><noscript><button>Sort</button></noscript></form></div>
+      <label><span class="sort-l">Sort by</span><select name="sort"><?= options(SORTS, $f['sort']) ?></select></label><noscript><button>Sort</button></noscript></form></div>
     <?php if (!$landing && $active = active_filters($f)): ?><ul class="active" aria-label="Active filters"><?php foreach ($active as [$l, $h]): ?><li><a href="<?= e($h) ?>" aria-label="Remove filter: <?= e($l) ?>"><?= e($l) ?> <span aria-hidden="true">×</span></a></li><?php endforeach ?><?php if (count($active) > 1): ?><li><a class="wipe" href="/scholarships">Clear all</a></li><?php endif ?></ul><?php endif ?>
     <?php if ($list): ?><ul class="list"><?php foreach ($list as $s) partial('item', ['s' => $s]) ?></ul>
     <?php else: ?><div class="empty"><h2>No open scholarships match all of these</h2><p><?= $landing ? 'New awards appear here as providers announce them. Until then, see what is open to everyone.' : 'Remove the amount or deadline filter first. Those two narrow the list the most.' ?></p><a class="btn" href="/scholarships"><?= $landing ? 'See all scholarships' : 'Clear all filters' ?></a></div><?php endif ?>

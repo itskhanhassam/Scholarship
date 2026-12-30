@@ -48,7 +48,7 @@ function options(array $list, $selected, ?string $empty = null): string
     return $h;
 }
 
-const ICONS = ['arrow' => 'M5 12h14m-6-6 6 6-6 6', 'check' => 'm5 12 5 5 9-10', 'search' => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 4 4', 'star' => 'm12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.700-5 2.700 1.100-5.500L4 9.700 9.600 9Z',
+const ICONS = ['home' => 'M4 11 12 4l8 7v9h-5v-6H9v6H4Z', 'save' => 'M6 4h12v16l-6-4-6 4Z', 'arrow' => 'M5 12h14m-6-6 6 6-6 6', 'check' => 'm5 12 5 5 9-10', 'search' => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 4 4', 'star' => 'm12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.700-5 2.700 1.100-5.500L4 9.700 9.600 9Z',
     'pin' => 'M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Zm0-9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z', 'people' => 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-6 8c0-3 3-5 6-5s6 2 6 5m0-14a3 3 0 0 1 0 6m3 8c0-2-1-4-3-5', 'building' => 'M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6Z',
     'cap' => 'm2 9 10-5 10 5-10 5Zm4 2v5c3 3 9 3 12 0v-5', 'pen' => 'm4 20 1-5L16 4l4 4L9 19Z', 'clock' => 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l3 2', 'calendar' => 'M5 6h14v14H5Zm0 5h14M9 3v4m6-4v4', 'book' => 'M5 4h13v16H7a2 2 0 0 1-2-2Zm0 14a2 2 0 0 1 2-2h11', 'bolt' => 'M13 3 5 14h6l-1 7 8-11h-6Z'];
 function icon(string $n): string { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' . ICONS[$n] . '"/></svg>'; }

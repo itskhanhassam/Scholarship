@@ -7,7 +7,7 @@ $links = fn($hub, $n) => array_slice(hub_items($hub), 0, $n, true); ?>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($full) ?></title>
 <meta name="description" content="<?= e(clip($description, 158)) ?>">
 <?php if ($noindex): ?><meta name="robots" content="noindex, follow"><?php else: ?><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="<?= e(url($path . $page_no)) ?>"><?php endif ?>
@@ -16,7 +16,7 @@ $links = fn($hub, $n) => array_slice(hub_items($hub), 0, $n, true); ?>
 <meta property="og:title" content="<?= e($title) ?>"><meta property="og:description" content="<?= e(clip($description, 158)) ?>">
 <meta property="og:image" content="<?= e(url('/assets/share.png')) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png"><link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=<?= filemtime(__DIR__ . '/../../public/assets/style.css') ?>">
 <script src="/assets/app.js?v=<?= filemtime(__DIR__ . '/../../public/assets/app.js') ?>" defer></script>
@@ -60,4 +60,5 @@ $links = fn($hub, $n) => array_slice(hub_items($hub), 0, $n, true); ?>
   <div><h2>Company</h2><a href="/about">About us</a><a href="/contact">Contact us</a><a href="/submit-scholarship">Submit a scholarship</a><a href="/advertiser-disclosure">Advertiser disclosure</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a></div>
   <p class="legal">© <?= date('Y') ?> <?= e(config('site_name')) ?></p>
 </div></footer>
+<?php if (!str_starts_with($path, '/admin')): ?><nav class="tabs" aria-label="Quick links"><a href="/"<?= $path === '/' ? ' aria-current="page"' : '' ?>><?= icon('home') ?>Home</a><a href="/scholarships"<?= $on('/scholarships') ?>><?= icon('search') ?>Search</a><a href="/colleges"<?= $on('/colleges') ?>><?= icon('building') ?>Colleges</a><a href="/guides"<?= $on('/guides') ?>><?= icon('book') ?>Guides</a><a href="<?= $u ? '/dashboard' : '/login' ?>"<?= $on($u ? '/dashboard' : '/login') ?>><?= icon('save') ?>Saved</a></nav><?php endif ?>
 </body></html>

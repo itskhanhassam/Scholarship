@@ -43,6 +43,7 @@ if (live) {
       const n = new Map($$('[data-n]', doc).map(e => [e.dataset.n, e.textContent]));
       $$('[data-n]', live).forEach(e => { e.textContent = n.get(e.dataset.n); e.parentNode.classList.toggle('none', e.textContent === '0'); });
       $('[data-go]', live).textContent = $('[data-go]', doc).textContent;
+      $('[data-active]').textContent = $('[data-active]', doc).textContent;
       history.replaceState(null, '', to);
     } catch { if (mine === turn) location.href = to; }
   };
@@ -71,7 +72,37 @@ if (kw) {
   }, 180); });
 }
 document.addEventListener('change', e => e.target.closest('[data-autosubmit]')?.requestSubmit());
-if (matchMedia('(max-width: 900px)').matches) $('.filters')?.removeAttribute('open');
+// On phones the filters open as a full-screen sheet.
+const sheet = $('.filters'), phone = matchMedia('(max-width: 900px)');
+if (sheet) {
+  const fit = () => { sheet.classList.toggle('sheet', phone.matches); sheet.open = !phone.matches; };
+  sheet.addEventListener('toggle', () => $$('.top, .tabs, .crumbs, .page-head, .results > div, footer').forEach(x => { x.inert = phone.matches && sheet.open; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && phone.matches) sheet.open = false; });
+  phone.addEventListener('change', fit); fit();
+}
+const share = $('[data-share]');
+if (share && (navigator.share || navigator.clipboard)) {
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    const link = { title: $('h1').textContent, url: location.origin + location.pathname };
+    try { if (navigator.share) await navigator.share(link); else { await navigator.clipboard.writeText(link.url); share.textContent = 'Link copied'; } } catch { /* closed without sharing */ }
+  });
+}
+
+// Arrows for sideways rows, for people using a mouse.
+$$('.reel').forEach(row => {
+  const head = row.parentNode.querySelector('.sec-head'), box = document.createElement('div');
+  box.className = 'arrows';
+  const [back, next] = [['←', 'Scroll back', -1], ['→', 'Scroll on', 1]].map(([t, label, way]) => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t });
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', () => row.scrollBy({ left: way * row.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    box.append(b); return b;
+  });
+  const sync = () => { back.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; box.hidden = back.disabled && next.disabled; };
+  head.insertBefore(box, head.children[1] || null);
+  row.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+});
 
 const topics = $('[data-topics]');
 topics?.addEventListener('click', e => {

@@ -1,6 +1,6 @@
 <?php $price = $c['tuition'] + $c['housing'] + $c['books']; $parts = ['Tuition and fees' => $c['tuition'], 'Room and board' => $c['housing'], 'Books and supplies' => $c['books']]; ?>
-<article class="wrap detail"><div class="detail-main"><h1><?= e($c['name']) ?></h1>
-<p class="by"><?= e($c['city'] . ', ' . $c['state']) ?>. <?= e($c['type']) ?>, <?= plural((int) $c['students'], 'student') ?>.<?php if ($c['is_sample']): ?><span class="mark sample">Sample</span><?php endif ?></p>
+<article class="wrap detail"><div class="detail-main"><?php if ($c['image']): ?><img class="cover" src="<?= e(photo($c)) ?>" alt="<?= e($c['name']) ?> campus" width="1000" height="640"><?php endif ?><h1><?= e($c['name']) ?></h1>
+<p class="by"><?= e($c['city'] . ', ' . $c['state']) ?>. <?= e($c['type']) ?>, <?= plural((int) $c['students'], 'undergraduate') ?>.<?php if ($c['is_sample']): ?><span class="mark sample">Sample</span><?php endif ?></p>
 <div class="prose"><?= rich($c['overview']) ?><h2>What one year costs</h2>
 <table><?php foreach ($parts as $l => $v): ?><tr><th scope="row"><?= $l ?></th><td><meter max="<?= max(1, $price) ?>" value="<?= (int) $v ?>"></meter></td><td><?= money($v) ?></td></tr><?php endforeach ?></table></div>
 <?php if ($c['website']): ?><p><a href="<?= e($c['website']) ?>" rel="noopener" target="_blank">Visit the college website</a></p><?php endif ?></div>

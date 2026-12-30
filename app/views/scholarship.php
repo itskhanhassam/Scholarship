@@ -26,6 +26,8 @@ $apply = function () use ($s, $open, $go, $applied) {
     <dl><dt>Grade level</dt><dd><?= e(levels_label($s)) ?></dd><dt>Deadline</dt><dd><?= $s['deadline'] ? nice_date($s['deadline']) : 'Always open' ?></dd><dt>Essay</dt><dd><?= ['Not needed', 'Required', 'See provider’s rules'][(int) $s['essay_required']] ?? 'Required' ?></dd></dl>
     <?php $apply() ?><?php partial('save', ['s' => $s]) ?>
     <?php if ($open && $s['deadline']): ?><a class="cal" href="/scholarships/<?= e($s['slug']) ?>/calendar" rel="nofollow">Add deadline to calendar</a><?php endif ?>
+    <button type="button" class="save share" data-share hidden>Share</button>
   </aside>
 </article>
-<?php if ($similar): ?><section class="wrap sec"><h2>Similar scholarships</h2><ul class="list"><?php foreach ($similar as $x) partial('item', ['s' => $x]) ?></ul></section><?php endif ?>
+<?php if ($open && !$applied): ?><div class="dock"><p><strong><?= e(amount_label($s)) ?></strong><?= $s['deadline'] ? 'Due ' . date('M j, Y', strtotime($s['deadline'])) : 'Always open' ?></p><a class="btn" href="<?= e($go) ?>"<?= $s['apply_url'] ? ' target="_blank" rel="noopener' . ($s['sponsored'] ? ' nofollow sponsored' : '') . '"' : '' ?>>Apply</a></div><?php endif ?>
+<?php if ($similar): ?><section class="wrap sec"><h2>Similar scholarships</h2><ul class="list rail"><?php foreach ($similar as $x) partial('item', ['s' => $x]) ?></ul></section><?php endif ?>

@@ -17,21 +17,21 @@ $cats = [
 <?php if (count($providers) > 2): ?><section class="wrap sources"><h2>Open awards on this site come from</h2><ul><?php foreach ($providers as $p): ?><li><?= e($p) ?></li><?php endforeach ?></ul></section><?php endif ?>
 <section class="wrap sec"><div>
   <div class="sec-head"><div><h2>Scholarships accepting applications</h2></div><a class="all" href="/scholarships">View all <?= icon('arrow') ?></a></div>
-  <ul class="cards three"><?php foreach ($featured as $s) partial('card', ['s' => $s]) ?></ul>
+  <ul class="cards three rail"><?php foreach ($featured as $s) partial('card', ['s' => $s]) ?></ul>
 </div></section>
 <?php if ($colleges): ?><section class="wrap sec">
   <div class="sec-head"><div><h2>Colleges and what they cost</h2></div><a class="all" href="/colleges">View all <?= icon('arrow') ?></a></div>
-  <ul class="cards four"><?php foreach ($colleges as $c) partial('college_card', ['c' => $c]) ?></ul>
+  <ul class="cards rail reel"><?php foreach ($colleges as $c) partial('college_card', ['c' => $c]) ?></ul>
 </section><?php endif ?>
 <section class="wrap sec"><div>
   <div class="sec-head"><h2>Browse by category</h2><a class="all" href="/scholarships/by-major">By major <?= icon('arrow') ?></a></div>
-  <ul class="cards three"><?php foreach ($cats as [$t, $h, $img, $f]): ?><li class="card"><a class="card-img" href="<?= $h ?>" tabindex="-1" aria-hidden="true"><img src="/assets/photos/<?= $img ?>.webp" alt="" width="420" height="236" loading="lazy"></a>
+  <ul class="cards three rail"><?php foreach ($cats as [$t, $h, $img, $f]): ?><li class="card"><a class="card-img" href="<?= $h ?>" tabindex="-1" aria-hidden="true"><img src="/assets/photos/<?= $img ?>.webp" alt="" width="420" height="236" loading="lazy"></a>
     <div class="card-in"><h3><a href="<?= $h ?>"><?= e($t) ?></a></h3><p><?= number_format(count_scholarships($f)) ?> open</p></div></li><?php endforeach ?></ul>
 </div></section>
 <?php if ($guides): ?><section class="wrap sec" data-topics>
   <div class="sec-head"><h2>Guides</h2><a class="all" href="/guides">View all <?= icon('arrow') ?></a></div>
-  <div class="chips"><button type="button" aria-pressed="true" data-topic="">All topics</button><?php foreach (GUIDE_TOPICS as $t): ?><button type="button" aria-pressed="false" data-topic="<?= e($t) ?>"><?= e($t) ?></button><?php endforeach ?></div>
-  <ul class="cards four"><?php foreach ($guides as $g) partial('guide_item', ['g' => $g]) ?></ul>
+  <div class="chips slide"><button type="button" aria-pressed="true" data-topic="">All topics</button><?php foreach (GUIDE_TOPICS as $t): ?><button type="button" aria-pressed="false" data-topic="<?= e($t) ?>"><?= e($t) ?></button><?php endforeach ?></div>
+  <ul class="cards four rail"><?php foreach ($guides as $g) partial('guide_item', ['g' => $g]) ?></ul>
 </section><?php endif ?>
 <?php if ($winners || is_local()): ?><section class="stories"><div class="wrap">
   <div class="sec-mid"><h2>Success stories</h2></div>

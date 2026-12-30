@@ -15,10 +15,17 @@ route('GET', '/', function () {
         // Real awards first; samples only fill the page while there are too few.
         'featured' => count($real = find_scholarships(['real' => true], 3)) === 3 ? $real : find_scholarships([], 3),
         'providers' => array_column(rows('SELECT provider, MAX(amount) AS top FROM scholarships WHERE published = 1 AND is_sample = 0 AND (deadline IS NULL OR deadline >= ?) GROUP BY provider ORDER BY top DESC LIMIT 6', [date('Y-m-d')]), 'provider'),
-        'colleges' => rows('SELECT * FROM colleges WHERE published = 1 ORDER BY name LIMIT 4'),
+        'colleges' => rows('SELECT * FROM colleges WHERE published = 1 ORDER BY is_sample, name LIMIT 8'),
         'guides' => rows('SELECT * FROM guides WHERE published = 1 ORDER BY updated_at DESC, id LIMIT 8'),
         'winners' => rows('SELECT * FROM winners WHERE published = 1 ORDER BY id DESC LIMIT 3'),
     ]);
+});
+
+// Lets a phone add the site to its home screen like an app.
+route('GET', '/manifest.json', function () {
+    header('Content-Type: application/manifest+json');
+    echo json_encode(['name' => config('site_name'), 'short_name' => config('site_name'), 'start_url' => '/', 'scope' => '/', 'display' => 'standalone', 'background_color' => '#ffffff', 'theme_color' => '#ffffff',
+        'icons' => [['src' => '/assets/icon.svg', 'sizes' => 'any', 'type' => 'image/svg+xml'], ['src' => '/assets/logo.png', 'sizes' => '512x512', 'type' => 'image/png']]], JSON_UNESCAPED_SLASHES);
 });
 
 function listing(array $f, array $extra): void
@@ -130,7 +137,7 @@ route('GET', '/colleges', function () {
     $w = 'published = 1'; $p = [];
     if ($f['q'] !== '') { $w .= ' AND name LIKE ?'; $p[] = '%' . $f['q'] . '%'; }
     if ($f['state'] !== '') { $w .= ' AND state = ?'; $p[] = $f['state']; }
-    $list = rows("SELECT * FROM colleges WHERE $w ORDER BY " . COLLEGE_SORTS[$sort][1] . ' LIMIT 1000', $p);
+    $list = rows("SELECT * FROM colleges WHERE $w ORDER BY is_sample, " . COLLEGE_SORTS[$sort][1] . ' LIMIT 1000', $p);
     render('colleges', ['h1' => 'Colleges and what they cost', 'title' => 'College Costs Compared: Sticker Price, Aid and Net Price', 'description' => 'Compare colleges by sticker price, average financial aid and what students actually pay for one year.',
         'f' => $f, 'order' => $sort, 'list' => $list, 'crumbs' => [['Colleges', '/colleges']], 'schema' => $list ? [list_schema('Colleges', $list, '/colleges/')] : [], 'noindex' => count(array_filter($_GET)) > 0]);
 });

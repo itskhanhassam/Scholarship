@@ -16,7 +16,7 @@ const ADMIN = [
     ]],
     'colleges' => ['label' => 'Colleges', 'name' => 'name', 'columns' => ['name', 'city', 'state'], 'fields' => [
         'name' => ['Name', 'text'], 'city' => ['City', 'text'], 'state' => ['State', 'select', STATES], 'type' => ['Type', 'select', ['Public, 4-year', 'Private, 4-year', 'Community college']],
-        'students' => ['Students', 'number'], 'tuition' => ['Tuition and fees', 'number'], 'housing' => ['Room and board', 'number'], 'books' => ['Books and supplies', 'number'], 'average_aid' => ['Average yearly aid', 'number'],
+        'students' => ['Undergraduate students', 'number'], 'tuition' => ['Tuition and fees', 'number'], 'housing' => ['Room and board', 'number'], 'books' => ['Books and supplies', 'number'], 'average_aid' => ['Average yearly aid', 'number'],
         'acceptance_rate' => ['Acceptance rate (%)', 'number', '0 hides it'], 'graduation_rate' => ['Graduation rate (%)', 'number', '0 hides it'],
         'image' => ['Photo', 'text', IMAGE_HELP], 'website' => ['Website', 'url'], 'overview' => ['Overview', 'textarea'], 'published' => ['Published', 'check'], ...SEO_FIELDS,
     ]],

@@ -19,7 +19,7 @@ function db(): PDO
     return $pdo;
 }
 
-const SCHEMA = 2;
+const SCHEMA = 3;
 /** Brings an empty or older database up to date. To change a table later: raise SCHEMA and add an "if ($from < 2)" step. */
 function migrate(PDO $pdo, bool $sqlite, int $from): void
 {
@@ -47,6 +47,14 @@ function migrate(PDO $pdo, bool $sqlite, int $from): void
         }
     }
     if ($from < 2) foreach (['scholarships', 'colleges', 'guides'] as $t) add_column($pdo, $t, "image VARCHAR(500) NOT NULL DEFAULT ''");
+    if ($from < 3 && config('seed_samples')) {
+        $st = $pdo->prepare('INSERT INTO colleges (slug, name, city, state, type, students, tuition, housing, books, average_aid, acceptance_rate, graduation_rate, website, image, seo_title, overview, updated_at) VALUES (' . implode(',', array_fill(0, 17, '?')) . ')');
+        $has = $pdo->prepare('SELECT COUNT(*) FROM colleges WHERE slug = ?');
+        foreach (require __DIR__ . '/colleges.php' as $c) {
+            $has->execute([$c[0]]);
+            if (!$has->fetchColumn()) $st->execute([...$c, now()]);
+        }
+    }
     $pdo->exec("DELETE FROM meta WHERE name = 'schema'");
     $pdo->prepare("INSERT INTO meta (name, value) VALUES ('schema', ?)")->execute([SCHEMA]);
 }
