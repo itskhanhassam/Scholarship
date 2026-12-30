@@ -1,3 +1,4 @@
 # Upload the whole project to public_html: only /public is reachable from the web.
 RewriteEngine On
 RewriteRule ^(.*)$ public/$1 [L]
+ 
