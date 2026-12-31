@@ -17,7 +17,7 @@ Vercel starts at `api/index.php` (`ON_VERCEL`) and has no lasting storage: the s
 - `app/seo.php`: structured data, sitemaps, robots.txt. `app/tools.php`: calculators (maths in `app.js`). `app/import.php`: CSV import.
 - `app/routes.php`: public pages. `app/admin.php`: admin; the `ADMIN` array describes every form.
 - `app/views/`: templates. `item.php` is a listing row, `leaf.php` the calendar leaf.
-- `public/assets/style.css`: brand colors are at the top in `:root`. The look is minimal: white, one blue, thin lines, no shadows on cards, no photos in the hero.
+- `public/assets/style.css`: brand colors are at the top in `:root`. Navy (`--blue`) is for links, buttons and the logo; gold (`--gold`) only for the search and apply buttons, always with dark text; red only for deadlines that are close and errors. The look is minimal: white, thin colour, thin lines, no shadows on cards, no photos in the hero.
 - Phones and tablets (max 900px): bottom tabs (`.tabs`), swipe rows (`.rail` for cards, `.slide` for chips; `.reel` scrolls on every screen and gets arrows), filters as a full-screen sheet (`.filters.sheet`, set by `app.js`), an Apply bar on scholarship pages (`.dock`). Cards always have a thin border.
 - `app/colleges.php`: 20 real colleges (College Scorecard numbers), added once by schema step 3. Their photos in `public/assets/colleges/` are under the Unsplash License and may stay after launch.
 - `public/assets/photos/`: PLACEHOLDER photos the owner took from scholarships360.org for local design work. Replace them with licensed photos before launch. `photo()` in helpers.php picks one; the admin `image` field overrides it.
