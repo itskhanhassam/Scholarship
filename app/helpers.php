@@ -73,6 +73,9 @@ function photo(array $x): string
 /** True on your own computer (php -S), false on real hosting. */
 function is_local(): bool { return PHP_SAPI === 'cli-server' && !defined('ON_VERCEL'); }
 
+/** Address of a file in public/assets that changes with its content, so browsers never keep an old copy (file dates are fixed on Vercel). */
+function asset(string $file): string { return "/assets/$file?v=" . substr(md5_file(__DIR__ . "/../public/assets/$file"), 0, 10); }
+
 function partial(string $view, array $data = []): void { extract($data, EXTR_SKIP); require __DIR__ . "/views/$view.php"; }
 function render(string $view, array $data = []): void
 {
