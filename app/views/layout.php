@@ -14,18 +14,18 @@ $links = fn($hub, $n) => array_slice(hub_items($hub), 0, $n, true); ?>
 <?php if (config('google_verification')): ?><meta name="google-site-verification" content="<?= e(config('google_verification')) ?>"><?php endif ?>
 <meta property="og:site_name" content="<?= e(config('site_name')) ?>"><meta property="og:type" content="<?= $article ? 'article' : 'website' ?>"><meta property="og:url" content="<?= e(url($path)) ?>">
 <meta property="og:title" content="<?= e($title) ?>"><meta property="og:description" content="<?= e(clip($description, 158)) ?>">
-<meta property="og:image" content="<?= e(url('/assets/share.png')) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="<?= e(url(asset('share.png'))) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo.png"><link rel="manifest" href="/manifest.json">
+<link rel="icon" href="<?= asset('icon.svg') ?>" type="image/svg+xml"><link rel="apple-touch-icon" href="<?= asset('logo.png') ?>"><link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=<?= filemtime(__DIR__ . '/../../public/assets/style.css') ?>">
-<script src="/assets/app.js?v=<?= filemtime(__DIR__ . '/../../public/assets/app.js') ?>" defer></script>
+<link rel="stylesheet" href="<?= asset('style.css') ?>">
+<script src="<?= asset('app.js') ?>" defer></script>
 <?= json_ld($graph) ?>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-in">
-  <a class="logo" href="/"><img src="/assets/icon.svg" alt="" width="34" height="34"><?= e(config('site_name')) ?></a>
+  <a class="logo" href="/"><img src="<?= asset('icon.svg') ?>" alt="" width="34" height="34"><?= e(config('site_name')) ?></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Main">
     <details class="drop mega"><summary>Find scholarships</summary><div>
